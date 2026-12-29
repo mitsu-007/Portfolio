@@ -21,12 +21,26 @@ const routeTitles: Record<string, string> = {
 };
 
 function RouteEffects() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     document.title = routeTitles[pathname] || 'Nidhi Kumari — Portfolio';
-  }, [pathname]);
+
+    if (hash) {
+      const targetId = hash.slice(1);
+      const timer = window.setTimeout(() => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'auto', block: 'start' });
+          return;
+        }
+        window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      }, 0);
+      return () => window.clearTimeout(timer);
+    }
+
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }, [pathname, hash]);
 
   return null;
 }
@@ -35,10 +49,10 @@ export default function App() {
   return (
     <Router>
       <RouteEffects />
-      <div className="min-h-screen flex flex-col bg-[#FAF8F4] text-[#1A1D21] selection:bg-[#134E4A] selection:text-[#FAF8F4]">
+      <div className="min-h-screen flex flex-col bg-[#FFF7F2] text-[#181615] selection:bg-[#C24D2B] selection:text-[#FFF7F2]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[1100] focus:px-4 focus:py-2 focus:rounded-md focus:bg-[#134E4A] focus:text-white focus:text-sm focus:font-medium"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[1100] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[#C24D2B] focus:text-white focus:text-sm focus:font-semibold"
         >
           Skip to content
         </a>

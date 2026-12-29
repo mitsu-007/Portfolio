@@ -3,7 +3,7 @@ import { Copy, Check, Download, ExternalLink, Github, Mail, Phone } from 'lucide
 import { PageTransition } from '../components/PageTransition';
 import { SectionHeading } from '../components/SectionHeading';
 import { Toast } from '../components/Toast';
-import { personalInfo } from '../data/portfolioData';
+import { personalInfo, RESUME_URL } from '../data/portfolioData';
 
 export const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -58,7 +58,7 @@ export const Contact: React.FC = () => {
 
   return (
     <PageTransition>
-      <div className="max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16 space-y-12">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16 space-y-12">
         <SectionHeading
           kicker="Contact"
           title="Get in Touch"
@@ -68,15 +68,15 @@ export const Contact: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Direct contact links */}
           <div className="lg:col-span-5 space-y-6">
-            <dl className="divide-y divide-[#DFD9CE] border-y border-[#DFD9CE]">
+            <dl className="divide-y divide-[#F0DCCE] border-y border-[#F0DCCE]">
               <div className="py-4 space-y-1">
-                <dt className="text-xs font-medium text-[#4B525A]">Email</dt>
+                <dt className="text-xs font-medium text-[#594E48]">Email</dt>
                 <dd>
                   <a
                     href={`mailto:${personalInfo.email}`}
-                    className="inline-flex items-center gap-2 text-base font-medium text-[#1A1D21] hover:text-[#134E4A] underline-offset-4 hover:underline break-all"
+                    className="inline-flex items-center gap-2 text-base font-semibold text-[#181615] hover:text-[#C24D2B] underline-offset-4 hover:underline break-all"
                   >
-                    <Mail className="w-4 h-4 text-[#134E4A] shrink-0" />
+                    <Mail className="w-4 h-4 text-[#C24D2B] shrink-0" />
                     {personalInfo.email}
                   </a>
                 </dd>
@@ -84,13 +84,13 @@ export const Contact: React.FC = () => {
 
               <div className="py-4 flex items-center justify-between gap-4">
                 <div className="space-y-1">
-                  <dt className="text-xs font-medium text-[#4B525A]">Phone</dt>
+                  <dt className="text-xs font-medium text-[#594E48]">Phone</dt>
                   <dd>
                     <a
                       href={personalInfo.phoneHref}
-                      className="inline-flex items-center gap-2 text-base font-medium text-[#1A1D21] hover:text-[#134E4A] underline-offset-4 hover:underline tabular-nums"
+                      className="inline-flex items-center gap-2 text-base font-semibold text-[#181615] hover:text-[#C24D2B] underline-offset-4 hover:underline tabular-nums"
                     >
-                      <Phone className="w-4 h-4 text-[#134E4A] shrink-0" />
+                      <Phone className="w-4 h-4 text-[#C24D2B] shrink-0" />
                       {personalInfo.phoneDisplay}
                     </a>
                   </dd>
@@ -99,11 +99,11 @@ export const Contact: React.FC = () => {
                   type="button"
                   onClick={handleCopyPhone}
                   aria-label="Copy phone number"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium border border-[#DFD9CE] bg-white text-[#1A1D21] hover:bg-[#F2EFE9] transition-colors shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[#E6CBB9] bg-white text-[#181615] hover:bg-[#FCEFE6] transition-colors shrink-0 cursor-pointer"
                 >
                   {copiedPhone ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-[#134E4A]" />
+                      <Check className="w-3.5 h-3.5 text-[#C24D2B]" />
                       Copied
                     </>
                   ) : (
@@ -116,42 +116,43 @@ export const Contact: React.FC = () => {
               </div>
 
               <div className="py-4 space-y-1">
-                <dt className="text-xs font-medium text-[#4B525A]">GitHub</dt>
+                <dt className="text-xs font-medium text-[#594E48]">GitHub</dt>
                 <dd>
                   <a
                     href={personalInfo.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-base font-medium text-[#1A1D21] hover:text-[#134E4A] underline-offset-4 hover:underline"
+                    className="inline-flex items-center gap-2 text-base font-semibold text-[#181615] hover:text-[#C24D2B] underline-offset-4 hover:underline"
                   >
-                    <Github className="w-4 h-4 text-[#134E4A] shrink-0" />
+                    <Github className="w-4 h-4 text-[#C24D2B] shrink-0" />
                     {personalInfo.githubDisplay}
                   </a>
                 </dd>
               </div>
 
               <div className="py-4 space-y-1">
-                <dt className="text-xs font-medium text-[#4B525A]">LinkedIn</dt>
+                <dt className="text-xs font-medium text-[#594E48]">LinkedIn</dt>
                 <dd>
                   <a
                     href={personalInfo.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-base font-medium text-[#1A1D21] hover:text-[#134E4A] underline-offset-4 hover:underline break-all"
+                    className="inline-flex items-center gap-2 text-base font-semibold text-[#181615] hover:text-[#C24D2B] underline-offset-4 hover:underline break-all"
                   >
-                    <ExternalLink className="w-4 h-4 text-[#134E4A] shrink-0" />
+                    <ExternalLink className="w-4 h-4 text-[#C24D2B] shrink-0" />
                     {personalInfo.linkedinDisplay}
                   </a>
                 </dd>
               </div>
 
               <div className="py-4 space-y-1">
-                <dt className="text-xs font-medium text-[#4B525A]">Resume</dt>
+                <dt className="text-xs font-medium text-[#594E48]">Resume</dt>
                 <dd>
                   <a
-                    href={personalInfo.resumeUrl}
-                    download="Nidhi_Kumari_Resume.pdf"
-                    className="inline-flex items-center gap-2 text-base font-medium text-[#134E4A] hover:text-[#0D3B38] underline underline-offset-4"
+                    href={RESUME_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-base font-semibold text-[#C24D2B] hover:text-[#A63D1F] underline underline-offset-4"
                   >
                     <Download className="w-4 h-4 shrink-0" />
                     Download Resume (PDF)
@@ -166,13 +167,13 @@ export const Contact: React.FC = () => {
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="bg-white rounded-lg border border-[#DFD9CE] p-6 sm:p-8 space-y-5"
+              className="bg-white rounded-2xl border border-[#F0DCCE] p-6 sm:p-8 space-y-5 shadow-[0_8px_28px_-20px_rgba(24,22,21,0.16)]"
             >
               <div className="space-y-1">
-                <h2 className="font-serif-display text-2xl font-medium text-[#1A1D21]">
+                <h2 className="text-2xl font-bold tracking-tight text-[#181615]">
                   Send an Email
                 </h2>
-                <p className="text-sm text-[#4B525A]">
+                <p className="text-sm text-[#594E48]">
                   Submitting opens your default email app pre-filled with your message to{' '}
                   {personalInfo.email}.
                 </p>
@@ -180,7 +181,7 @@ export const Contact: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label htmlFor="contact-name" className="block text-sm font-medium text-[#1A1D21]">
+                  <label htmlFor="contact-name" className="block text-sm font-semibold text-[#181615]">
                     Name
                   </label>
                   <input
@@ -188,13 +189,13 @@ export const Contact: React.FC = () => {
                     type="text"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-md text-sm bg-[#FAF8F4] text-[#1A1D21] border border-[#DFD9CE] focus:bg-white focus:border-[#134E4A] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#FFF7F2] text-[#181615] border border-[#E6CBB9] focus:bg-white focus:border-[#C24D2B] focus:outline-none"
                   />
                   {errors.name && <p className="text-xs text-rose-700">{errors.name}</p>}
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="contact-email" className="block text-sm font-medium text-[#1A1D21]">
+                  <label htmlFor="contact-email" className="block text-sm font-semibold text-[#181615]">
                     Email
                   </label>
                   <input
@@ -202,14 +203,14 @@ export const Contact: React.FC = () => {
                     type="email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-md text-sm bg-[#FAF8F4] text-[#1A1D21] border border-[#DFD9CE] focus:bg-white focus:border-[#134E4A] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#FFF7F2] text-[#181615] border border-[#E6CBB9] focus:bg-white focus:border-[#C24D2B] focus:outline-none"
                   />
                   {errors.email && <p className="text-xs text-rose-700">{errors.email}</p>}
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="contact-subject" className="block text-sm font-medium text-[#1A1D21]">
+                <label htmlFor="contact-subject" className="block text-sm font-semibold text-[#181615]">
                   Subject
                 </label>
                 <input
@@ -217,13 +218,13 @@ export const Contact: React.FC = () => {
                   type="text"
                   value={formData.subject}
                   onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-md text-sm bg-[#FAF8F4] text-[#1A1D21] border border-[#DFD9CE] focus:bg-white focus:border-[#134E4A] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#FFF7F2] text-[#181615] border border-[#E6CBB9] focus:bg-white focus:border-[#C24D2B] focus:outline-none"
                 />
                 {errors.subject && <p className="text-xs text-rose-700">{errors.subject}</p>}
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="contact-message" className="block text-sm font-medium text-[#1A1D21]">
+                <label htmlFor="contact-message" className="block text-sm font-semibold text-[#181615]">
                   Message
                 </label>
                 <textarea
@@ -231,14 +232,14 @@ export const Contact: React.FC = () => {
                   rows={5}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-md text-sm bg-[#FAF8F4] text-[#1A1D21] border border-[#DFD9CE] focus:bg-white focus:border-[#134E4A] focus:outline-none resize-y"
+                  className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-[#FFF7F2] text-[#181615] border border-[#E6CBB9] focus:bg-white focus:border-[#C24D2B] focus:outline-none resize-y"
                 />
                 {errors.message && <p className="text-xs text-rose-700">{errors.message}</p>}
               </div>
 
               <button
                 type="submit"
-                className="px-6 py-2.5 rounded-md text-sm font-medium bg-[#134E4A] text-white hover:bg-[#0D3B38] transition-colors cursor-pointer"
+                className="px-6 py-2.5 rounded-full text-sm font-semibold bg-[#181615] text-white hover:bg-[#C24D2B] transition-colors cursor-pointer"
               >
                 Open email draft
               </button>

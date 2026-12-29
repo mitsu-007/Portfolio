@@ -12,7 +12,7 @@ export const CertificateArt: React.FC<CertificateArtProps> = ({ certificate, cla
 
   return (
     <div
-      className={`relative w-full aspect-[1.414/1] bg-[#F2EFE9] rounded-lg overflow-hidden border border-[#DFD9CE] flex items-center justify-center ${className}`}
+      className={`relative w-full aspect-[1.414/1] bg-[#FCEFE6] rounded-xl overflow-hidden border border-[#F0DCCE] flex items-center justify-center ${className}`}
     >
       {!failed ? (
         <img
@@ -24,11 +24,11 @@ export const CertificateArt: React.FC<CertificateArtProps> = ({ certificate, cla
         />
       ) : (
         <div className="p-6 text-center space-y-2">
-          <Award className="w-6 h-6 text-[#134E4A] mx-auto" />
-          <p className="font-serif-display text-base font-medium text-[#1A1D21]">
+          <Award className="w-6 h-6 text-[#C24D2B] mx-auto" />
+          <p className="text-base font-semibold text-[#181615]">
             {certificate.title}
           </p>
-          <p className="text-xs text-[#4B525A]">{certificate.issuer}</p>
+          <p className="text-xs text-[#594E48]">{certificate.issuer}</p>
         </div>
       )}
     </div>

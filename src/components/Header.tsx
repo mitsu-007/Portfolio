@@ -1,14 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
-import { personalInfo } from '../data/portfolioData';
+import { Download, Menu, X } from 'lucide-react';
+import { personalInfo, RESUME_URL } from '../data/portfolioData';
 
 const navItems = [
-  { path: '/', label: 'Home' },
   { path: '/about', label: 'About' },
-  { path: '/skills', label: 'Skills' },
   { path: '/projects', label: 'Projects' },
   { path: '/certifications', label: 'Certifications' },
+  { path: '/contact', label: 'Contact' },
 ];
 
 export const Header: React.FC = () => {
@@ -28,28 +27,28 @@ export const Header: React.FC = () => {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-[#FAF8F4]/95 backdrop-blur-xs border-b border-[#DFD9CE]">
-      <div className="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Single-line wordmark */}
+    <header className="sticky top-0 z-40 w-full bg-[#FFF7F2]/92 backdrop-blur-sm border-b border-[#F0DCCE]">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 h-[4.25rem] flex items-center justify-between gap-6">
+        {/* Zone 1: Brand mark */}
         <NavLink
           to="/"
-          className="font-serif-display text-lg font-semibold tracking-tight text-[#1A1D21] hover:text-[#134E4A] transition-colors whitespace-nowrap shrink-0"
+          aria-label="Nidhi Kumari — Home"
+          className="text-xl font-extrabold tracking-tight text-[#181615] hover:opacity-80 transition-opacity whitespace-nowrap shrink-0"
         >
-          Nidhi Kumari
+          NK<span className="text-[#C24D2B]">.</span>
         </NavLink>
 
-        {/* Zone 2: Clean single-line text navigation */}
-        <nav aria-label="Primary" className="hidden md:flex items-center gap-6">
+        {/* Zone 2: Clean single-line navigation */}
+        <nav aria-label="Primary" className="hidden md:flex items-center gap-7">
           {navItems.map((item) => (
             <NavLink
               key={item.path}
               to={item.path}
-              end={item.path === '/'}
               className={({ isActive }) =>
-                `text-sm font-medium transition-colors whitespace-nowrap shrink-0 py-1 border-b ${
+                `text-sm font-medium transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
                   isActive
-                    ? 'text-[#134E4A] border-[#134E4A]'
-                    : 'text-[#4B525A] border-transparent hover:text-[#1A1D21]'
+                    ? 'text-[#C24D2B] border-[#C24D2B]'
+                    : 'text-[#594E48] border-transparent hover:text-[#181615]'
                 }`
               }
             >
@@ -58,20 +57,17 @@ export const Header: React.FC = () => {
           ))}
         </nav>
 
-        {/* Zone 3: Single primary action */}
+        {/* Zone 3: Resume download button */}
         <div className="hidden md:flex items-center shrink-0">
-          <NavLink
-            to="/contact"
-            className={({ isActive }) =>
-              `px-4 py-2 rounded-md text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
-                isActive
-                  ? 'bg-[#0D3B38] text-white'
-                  : 'bg-[#134E4A] text-white hover:bg-[#0D3B38]'
-              }`
-            }
+          <a
+            href={RESUME_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold bg-[#181615] text-white hover:bg-[#C24D2B] transition-colors whitespace-nowrap shrink-0"
           >
-            Contact
-          </NavLink>
+            <Download className="w-3.5 h-3.5" />
+            Resume
+          </a>
         </div>
 
         {/* Mobile menu button */}
@@ -81,7 +77,7 @@ export const Header: React.FC = () => {
           aria-expanded={isOpen}
           aria-controls="mobile-nav"
           aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="md:hidden inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-md text-[#1A1D21] hover:bg-[#F2EFE9] transition-colors"
+          className="md:hidden inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-xl text-[#181615] hover:bg-[#FCEFE6] transition-colors"
         >
           {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
@@ -92,19 +88,31 @@ export const Header: React.FC = () => {
         <nav
           id="mobile-nav"
           aria-label="Mobile"
-          className="md:hidden border-t border-[#DFD9CE] bg-[#FAF8F4] px-5 py-4"
+          className="md:hidden border-t border-[#F0DCCE] bg-[#FFF7F2] px-5 py-4"
         >
           <div className="flex flex-col gap-1">
-            {[...navItems, { path: '/contact', label: 'Contact' }].map((item) => (
+            <NavLink
+              to="/"
+              end
+              className={({ isActive }) =>
+                `px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                  isActive
+                    ? 'bg-[#FDE7DC] text-[#C24D2B]'
+                    : 'text-[#181615] hover:bg-[#FCEFE6]'
+                }`
+              }
+            >
+              Home
+            </NavLink>
+            {navItems.map((item) => (
               <NavLink
                 key={item.path}
                 to={item.path}
-                end={item.path === '/'}
                 className={({ isActive }) =>
-                  `px-3 py-2.5 rounded-md text-sm font-medium transition-colors ${
+                  `px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-[#E8F1EF] text-[#134E4A]'
-                      : 'text-[#1A1D21] hover:bg-[#F2EFE9]'
+                      ? 'bg-[#FDE7DC] text-[#C24D2B]'
+                      : 'text-[#181615] hover:bg-[#FCEFE6]'
                   }`
                 }
               >
@@ -112,19 +120,21 @@ export const Header: React.FC = () => {
               </NavLink>
             ))}
           </div>
-          <div className="mt-3 pt-3 border-t border-[#DFD9CE] flex flex-wrap gap-x-5 gap-y-2 px-3 text-sm">
+          <div className="mt-3 pt-3 border-t border-[#F0DCCE] flex flex-wrap items-center gap-x-5 gap-y-2 px-3.5 text-sm">
             <a
-              href={personalInfo.resumeUrl}
-              download="Nidhi_Kumari_Resume.pdf"
-              className="font-medium text-[#134E4A] underline underline-offset-4"
+              href={RESUME_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 font-semibold text-[#C24D2B] underline underline-offset-4"
             >
+              <Download className="w-3.5 h-3.5" />
               Download Resume
             </a>
             <a
               href={personalInfo.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#4B525A] hover:text-[#1A1D21]"
+              className="text-[#594E48] hover:text-[#181615]"
             >
               GitHub
             </a>
@@ -132,7 +142,7 @@ export const Header: React.FC = () => {
               href={personalInfo.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#4B525A] hover:text-[#1A1D21]"
+              className="text-[#594E48] hover:text-[#181615]"
             >
               LinkedIn
             </a>

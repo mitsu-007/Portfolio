@@ -7,6 +7,9 @@ import {
 } from '../types';
 import smartcartWebsiteImg from '../assets/smartcart-website.png';
 
+export const RESUME_URL =
+  'https://drive.google.com/file/d/1laLcEl6Ah3eoiEouUYpwxdnXwejswJjQ/view?usp=sharing';
+
 export const personalInfo: PersonalInfo = {
   name: 'Nidhi Kumari',
   firstName: 'Nidhi',
@@ -25,11 +28,11 @@ export const personalInfo: PersonalInfo = {
   githubDisplay: 'github.com/mitsu-007',
   linkedinUrl: 'https://www.linkedin.com/in/nidhi-kumari1512/',
   linkedinDisplay: 'linkedin.com/in/nidhi-kumari1512',
-  resumeUrl: '/Nidhi_Kumari_Resume.pdf',
+  resumeUrl: RESUME_URL,
   portraitUrl:
-    'https://res.cloudinary.com/dkduejkuj/image/upload/v1788562540/ChatGPT_Image_Sep_3_2026_11_07_44_PM_dhndcp.png',
+    'https://res.cloudinary.com/dkduejkuj/image/upload/v1798573669/Peachy_Portrait_with_Doodle_Accents_sirxwu.png',
   summary:
-    "I'm a 3rd-year B.Tech Computer Science & Data Science student at GL Bajaj Institute of Technology and Management, Greater Noida. I build web applications and practical AI/IoT projects using React, TypeScript, Python, and Firebase.",
+    "I build responsive web applications and practical AI/IoT projects using React, TypeScript, Python, and Firebase — focusing on clean interfaces, clear structure, and real-world usefulness.",
 };
 
 export const educationData: EducationItem[] = [
@@ -40,14 +43,14 @@ export const educationData: EducationItem[] = [
     field: 'Computer Science & Data Science',
     period: '3rd Year · Expected 2028',
     detail:
-      'Coursework includes Data Structures & Algorithms, Object-Oriented Programming, Database Systems, and Operating Systems.',
+      'SGPA: 8.03 · Coursework includes Data Structures & Algorithms, Object-Oriented Programming, Database Systems, and Operating Systems.',
   },
   {
     institution: 'Parwati Lakshmi Kanya H/S',
     location: 'Jhanjharpur',
     degree: 'Class XII (Senior Secondary)',
     field: 'Science',
-    period: '2022',
+    period: 'Class XII',
     detail: 'Score: 80%',
   },
   {
@@ -55,7 +58,7 @@ export const educationData: EducationItem[] = [
     location: 'India',
     degree: 'Class X (Secondary)',
     field: 'General Studies',
-    period: '2020',
+    period: 'Class X',
     detail: 'Score: 73.8%',
   },
 ];

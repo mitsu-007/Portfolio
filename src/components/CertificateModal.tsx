@@ -51,22 +51,22 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({ certificate,
     >
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-[#1A1D21]/60 backdrop-blur-[2px]"
+        className="fixed inset-0 bg-[#181615]/60 backdrop-blur-[2px]"
         onClick={onClose}
         aria-hidden="true"
       />
 
       {/* Dialog panel */}
-      <div className="relative z-10 w-full max-w-3xl max-h-[90vh] flex flex-col bg-[#FFFFFF] text-[#1A1D21] rounded-xl border border-[#DFD9CE] shadow-2xl overflow-hidden">
+      <div className="relative z-10 w-full max-w-3xl max-h-[90vh] flex flex-col bg-[#FFFFFF] text-[#181615] rounded-2xl border border-[#F0DCCE] shadow-2xl overflow-hidden">
         {/* Sticky header */}
-        <div className="shrink-0 flex items-start justify-between gap-4 px-6 py-5 border-b border-[#DFD9CE] bg-[#FAF8F4]">
+        <div className="shrink-0 flex items-start justify-between gap-4 px-6 py-5 border-b border-[#F0DCCE] bg-[#FFF7F2]">
           <div className="min-w-0">
-            <p className="text-xs font-medium text-[#134E4A]">
+            <p className="text-xs font-semibold text-[#C24D2B]">
               {certificate.issuer} · {certificate.date}
             </p>
             <h2
               id="certificate-modal-title"
-              className="font-serif-display text-xl sm:text-2xl font-medium text-[#1A1D21] leading-tight mt-0.5"
+              className="text-xl sm:text-2xl font-bold tracking-tight text-[#181615] leading-tight mt-0.5"
             >
               {certificate.title}
             </h2>
@@ -76,7 +76,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({ certificate,
             type="button"
             onClick={onClose}
             aria-label="Close certificate viewer"
-            className="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-md border border-[#DFD9CE] bg-white text-[#1A1D21] hover:bg-[#F2EFE9] transition-colors cursor-pointer"
+            className="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#F0DCCE] bg-white text-[#181615] hover:bg-[#FCEFE6] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -89,16 +89,16 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({ certificate,
           </div>
 
           <div className="space-y-2">
-            <h3 className="font-serif-display text-lg font-medium text-[#1A1D21]">Overview</h3>
-            <p className="text-sm sm:text-base text-[#4B525A] leading-relaxed">
+            <h3 className="text-lg font-bold text-[#181615]">Overview</h3>
+            <p className="text-sm sm:text-base text-[#594E48] leading-relaxed">
               {certificate.description}
             </p>
           </div>
 
           {certificate.topics.length > 0 && (
             <div className="space-y-2">
-              <h3 className="font-serif-display text-lg font-medium text-[#1A1D21]">Topics covered</h3>
-              <ul className="space-y-1.5 list-disc list-inside text-sm text-[#4B525A] leading-relaxed">
+              <h3 className="text-lg font-bold text-[#181615]">Topics covered</h3>
+              <ul className="space-y-1.5 list-disc list-inside text-sm text-[#594E48] leading-relaxed">
                 {certificate.topics.map((topic) => (
                   <li key={topic}>{topic}</li>
                 ))}
@@ -106,21 +106,21 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({ certificate,
             </div>
           )}
 
-          <div className="pt-4 border-t border-[#DFD9CE] flex flex-wrap gap-x-6 gap-y-2 text-sm text-[#4B525A]">
-            <span>Recipient: <strong className="font-medium text-[#1A1D21]">{certificate.recipient}</strong></span>
-            <span>Area: <strong className="font-medium text-[#1A1D21]">{certificate.category}</strong></span>
-            <span>Issued: <strong className="font-medium text-[#1A1D21]">{certificate.date}</strong></span>
+          <div className="pt-4 border-t border-[#F0DCCE] flex flex-wrap gap-x-6 gap-y-2 text-sm text-[#594E48]">
+            <span>Recipient: <strong className="font-semibold text-[#181615]">{certificate.recipient}</strong></span>
+            <span>Area: <strong className="font-semibold text-[#181615]">{certificate.category}</strong></span>
+            <span>Issued: <strong className="font-semibold text-[#181615]">{certificate.date}</strong></span>
           </div>
         </div>
 
         {/* Sticky footer */}
-        <div className="shrink-0 flex flex-wrap items-center justify-end gap-3 px-6 py-4 border-t border-[#DFD9CE] bg-[#FAF8F4]">
+        <div className="shrink-0 flex flex-wrap items-center justify-end gap-3 px-6 py-4 border-t border-[#F0DCCE] bg-[#FFF7F2]">
           {certificate.verificationUrl && (
             <a
               href={certificate.verificationUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium border border-[#DFD9CE] bg-white text-[#1A1D21] hover:bg-[#F2EFE9] transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold border border-[#E6CBB9] bg-white text-[#181615] hover:bg-[#FCEFE6] transition-colors whitespace-nowrap"
             >
               <ExternalLink className="w-4 h-4" />
               View original image
@@ -129,7 +129,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({ certificate,
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-md text-sm font-medium bg-[#134E4A] text-white hover:bg-[#0D3B38] transition-colors cursor-pointer"
+            className="px-5 py-2 rounded-full text-sm font-semibold bg-[#181615] text-white hover:bg-[#C24D2B] transition-colors cursor-pointer"
           >
             Close
           </button>

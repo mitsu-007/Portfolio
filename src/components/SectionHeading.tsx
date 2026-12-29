@@ -8,15 +8,15 @@ interface SectionHeadingProps {
 
 export const SectionHeading: React.FC<SectionHeadingProps> = ({ kicker, title, subtitle }) => {
   return (
-    <header className="max-w-2xl space-y-3 pb-8 border-b border-[#DFD9CE]">
+    <header className="max-w-2xl space-y-3 pb-8 border-b border-[#F0DCCE]">
       {kicker && (
-        <p className="text-sm font-medium text-[#134E4A]">{kicker}</p>
+        <p className="text-sm font-semibold text-[#C24D2B]">{kicker}</p>
       )}
-      <h1 className="font-serif-display text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-[#1A1D21] leading-tight">
+      <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#181615] leading-[1.12]">
         {title}
       </h1>
       {subtitle && (
-        <p className="text-base sm:text-lg text-[#4B525A] leading-relaxed">
+        <p className="text-base sm:text-lg text-[#594E48] leading-relaxed">
           {subtitle}
         </p>
       )}

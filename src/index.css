@@ -1,15 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --canvas: #faf8f4;
+  --canvas: #fff7f2;
+  --canvas-warm: #ffede2;
   --surface: #ffffff;
-  --surface-muted: #f2efe9;
-  --border: #dfd9ce;
-  --ink: #1a1d21;
-  --ink-muted: #4b525a;
-  --accent: #134e4a;
-  --accent-hover: #0d3b38;
-  --accent-soft: #e8f1ef;
+  --surface-muted: #fcefe6;
+  --border: #f0dcce;
+  --ink: #181615;
+  --ink-muted: #594e48;
+  --accent: #c24d2b;
+  --accent-hover: #a63d1f;
+  --accent-bright: #e06a43;
+  --accent-soft: #fde7dc;
 }
 
 @layer base {
@@ -27,8 +29,8 @@
     overflow-x: hidden;
   }
 
-  h1, h2, h3, .font-serif-display {
-    font-family: 'Fraunces', Georgia, Cambria, 'Times New Roman', serif;
+  h1, h2, h3 {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     text-wrap: balance;
   }
 
@@ -38,7 +40,7 @@
   }
 }
 
-/* Subtle custom scrollbar matching the ivory theme */
+/* Subtle custom scrollbar matching the warm cream/peach theme */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -46,7 +48,7 @@
   background: var(--canvas);
 }
 ::-webkit-scrollbar-thumb {
-  background: #c8c1b4;
+  background: #e2c5b3;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {

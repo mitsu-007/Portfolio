@@ -39,7 +39,7 @@ export const Certifications: React.FC = () => {
 
   return (
     <PageTransition>
-      <div className="max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16 space-y-10">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16 space-y-10">
         <SectionHeading
           kicker="Certifications"
           title="Courses & Credentials"
@@ -47,23 +47,23 @@ export const Certifications: React.FC = () => {
         />
 
         {/* Search & Category Filter */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#DFD9CE]">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#F0DCCE]">
           <div className="relative w-full md:w-72">
-            <Search className="w-4 h-4 text-[#4B525A] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#594E48] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search certificates..."
               aria-label="Search certificates"
-              className="w-full pl-9 pr-3 py-2 rounded-md text-sm bg-white text-[#1A1D21] border border-[#DFD9CE] placeholder-[#6B7280] focus:border-[#134E4A] focus:outline-none"
+              className="w-full pl-10 pr-3.5 py-2.5 rounded-full text-sm bg-white text-[#181615] border border-[#E6CBB9] placeholder-[#7B6D65] focus:border-[#C24D2B] focus:outline-none"
             />
           </div>
 
           <div
             role="tablist"
             aria-label="Filter certificates by subject"
-            className="flex flex-wrap items-center gap-1.5"
+            className="flex flex-wrap items-center gap-2"
           >
             {categories.map((cat) => {
               const isSelected = activeCategory === cat;
@@ -74,10 +74,10 @@ export const Certifications: React.FC = () => {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveCategory(cat)}
-                  className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`px-3.5 py-1.5 rounded-full text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                     isSelected
-                      ? 'bg-[#134E4A] text-white'
-                      : 'bg-[#F2EFE9] text-[#1A1D21] hover:bg-[#E7E1D6]'
+                      ? 'bg-[#181615] text-white'
+                      : 'bg-[#FCEFE6] text-[#181615] border border-[#F0DCCE] hover:bg-[#FDE7DC]'
                   }`}
                 >
                   {cat}
@@ -99,17 +99,17 @@ export const Certifications: React.FC = () => {
             ))}
           </div>
         ) : (
-          <div className="py-12 px-6 rounded-lg border border-[#DFD9CE] bg-white text-center space-y-3">
-            <h2 className="font-serif-display text-xl font-medium text-[#1A1D21]">
+          <div className="py-12 px-6 rounded-2xl border border-[#F0DCCE] bg-white text-center space-y-3">
+            <h2 className="text-xl font-bold text-[#181615]">
               No matching certificates
             </h2>
-            <p className="text-sm text-[#4B525A]">
+            <p className="text-sm text-[#594E48]">
               Try a different keyword or reset the category filter.
             </p>
             <button
               type="button"
               onClick={resetFilters}
-              className="px-4 py-2 rounded-md text-sm font-medium bg-[#134E4A] text-white hover:bg-[#0D3B38] transition-colors cursor-pointer"
+              className="px-5 py-2 rounded-full text-sm font-semibold bg-[#181615] text-white hover:bg-[#C24D2B] transition-colors cursor-pointer"
             >
               Show all 4 certificates
             </button>
