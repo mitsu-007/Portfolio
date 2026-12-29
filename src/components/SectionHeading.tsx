@@ -1,34 +1,25 @@
 import React from 'react';
 
 interface SectionHeadingProps {
-  badge?: string;
+  kicker?: string;
   title: string;
   subtitle?: string;
-  centered?: boolean;
 }
 
-export const SectionHeading: React.FC<SectionHeadingProps> = ({
-  badge,
-  title,
-  subtitle,
-  centered = true,
-}) => {
+export const SectionHeading: React.FC<SectionHeadingProps> = ({ kicker, title, subtitle }) => {
   return (
-    <div className={`space-y-3 mb-12 ${centered ? 'text-center max-w-2xl mx-auto' : ''}`}>
-      {badge && (
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#07323D] text-[#88B8B3] border border-[#527779] tracking-wider uppercase shadow-2xs">
-          {badge}
-        </span>
+    <header className="max-w-2xl space-y-3 pb-8 border-b border-[#DFD9CE]">
+      {kicker && (
+        <p className="text-sm font-medium text-[#134E4A]">{kicker}</p>
       )}
-      <h2 className="text-3xl sm:text-4xl font-extrabold text-[#061925] tracking-tight leading-tight">
+      <h1 className="font-serif-display text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-[#1A1D21] leading-tight">
         {title}
-      </h2>
+      </h1>
       {subtitle && (
-        <p className="text-[#061925]/90 font-medium text-base sm:text-lg leading-relaxed">
+        <p className="text-base sm:text-lg text-[#4B525A] leading-relaxed">
           {subtitle}
         </p>
       )}
-      <div className={`w-16 h-1 bg-[#061925] rounded-full ${centered ? 'mx-auto' : ''}`} />
-    </div>
+    </header>
   );
 };

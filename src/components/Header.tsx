@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'motion/react';
-import { Menu, X, Phone, ArrowRight } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
+import { personalInfo } from '../data/portfolioData';
 
 const navItems = [
   { path: '/', label: 'Home' },
@@ -9,183 +9,136 @@ const navItems = [
   { path: '/skills', label: 'Skills' },
   { path: '/projects', label: 'Projects' },
   { path: '/certifications', label: 'Certifications' },
-  { path: '/contact', label: 'Contact' },
 ];
 
 export const Header: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const location = useLocation();
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const { pathname } = useLocation();
 
   useEffect(() => {
     setIsOpen(false);
-  }, [location.pathname]);
+  }, [pathname]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   return (
-    <motion.header
-      initial={{ y: -25, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      className="sticky top-0 z-50 w-full px-4 sm:px-6 lg:px-8 pt-4 pb-2 transition-all duration-300"
-    >
-      <div
-        className={`max-w-6xl mx-auto rounded-2xl transition-all duration-300 ${
-          scrolled
-            ? 'bg-[#061925]/90 backdrop-blur-md py-2.5 px-4 sm:px-6 text-[#F7F8F7] border border-[#527779]/60 shadow-lg'
-            : 'bg-[#07323D]/80 backdrop-blur-sm py-3 px-4 sm:px-6 text-[#F7F8F7] border border-[#527779]/40 shadow-xs'
-        }`}
-      >
-        <div className="flex items-center justify-between">
-          {/* Logo / Name Branding */}
+    <header className="sticky top-0 z-40 w-full bg-[#FAF8F4]/95 backdrop-blur-xs border-b border-[#DFD9CE]">
+      <div className="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
+        {/* Zone 1: Single-line wordmark */}
+        <NavLink
+          to="/"
+          className="font-serif-display text-lg font-semibold tracking-tight text-[#1A1D21] hover:text-[#134E4A] transition-colors whitespace-nowrap shrink-0"
+        >
+          Nidhi Kumari
+        </NavLink>
+
+        {/* Zone 2: Clean single-line text navigation */}
+        <nav aria-label="Primary" className="hidden md:flex items-center gap-6">
+          {navItems.map((item) => (
+            <NavLink
+              key={item.path}
+              to={item.path}
+              end={item.path === '/'}
+              className={({ isActive }) =>
+                `text-sm font-medium transition-colors whitespace-nowrap shrink-0 py-1 border-b ${
+                  isActive
+                    ? 'text-[#134E4A] border-[#134E4A]'
+                    : 'text-[#4B525A] border-transparent hover:text-[#1A1D21]'
+                }`
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </nav>
+
+        {/* Zone 3: Single primary action */}
+        <div className="hidden md:flex items-center shrink-0">
           <NavLink
-            to="/"
-            className="flex items-center gap-3 group transition-transform duration-200 hover:scale-[1.01]"
+            to="/contact"
+            className={({ isActive }) =>
+              `px-4 py-2 rounded-md text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
+                isActive
+                  ? 'bg-[#0D3B38] text-white'
+                  : 'bg-[#134E4A] text-white hover:bg-[#0D3B38]'
+              }`
+            }
           >
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className={`w-10 h-10 rounded-xl flex items-center justify-center font-extrabold text-sm tracking-tight transition-colors ${
-                scrolled
-                  ? 'bg-[#07323D] text-[#88B8B3] border border-[#527779]'
-                  : 'bg-[#061925] text-[#88B8B3] border border-[#061925]'
-              }`}
-            >
-              NK
-            </motion.div>
-            <div className="flex flex-col">
-              <span className="font-extrabold tracking-wide text-base leading-tight text-[#F7F8F7] group-hover:text-[#88B8B3] transition-colors">
-                Nidhi Kumari
-              </span>
-              <span className="text-[11px] font-medium flex items-center gap-1.5 text-[#D2D7D8]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#88B8B3] animate-pulse" />
-                CSDS Student • 3rd Year
-              </span>
-            </div>
+            Contact
           </NavLink>
-
-          {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-1 p-1.5 rounded-xl border border-[#527779] bg-[#07323D]/90 relative">
-            {navItems.map((item) => {
-              const isActive = location.pathname === item.path;
-              return (
-                <NavLink
-                  key={item.path}
-                  to={item.path}
-                  className={`relative px-4 py-1.5 rounded-lg text-xs font-bold tracking-wide transition-colors duration-200 ${
-                    isActive
-                      ? 'text-[#88B8B3]'
-                      : 'text-[#D2D7D8] hover:text-[#F7F8F7]'
-                  }`}
-                >
-                  {/* Animated Active Tab Pill Indicator */}
-                  {isActive && (
-                    <motion.div
-                      layoutId="activeTabIndicator"
-                      className="absolute inset-0 bg-[#061925] rounded-lg border border-[#527779] -z-10"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    />
-                  )}
-
-                  <motion.span
-                    whileHover={{ y: -1 }}
-                    className="relative z-10 block"
-                  >
-                    {item.label}
-                  </motion.span>
-
-                  {isActive && (
-                    <motion.span
-                      layoutId="activeUnderline"
-                      className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-4 h-0.5 bg-[#88B8B3] rounded-full"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    />
-                  )}
-                </NavLink>
-              );
-            })}
-          </nav>
-
-          {/* Quick Contact CTA */}
-          <div className="hidden md:flex items-center gap-3">
-            <motion.div
-              whileHover={{ y: -2, scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              transition={{ duration: 0.2 }}
-            >
-              <NavLink
-                to="/contact"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all duration-200 border border-[#88B8B3] bg-[#88B8B3] text-[#061925] hover:bg-[#061925] hover:text-[#F7F8F7] shadow-xs group"
-              >
-                <Phone className="w-3.5 h-3.5 transition-transform group-hover:rotate-12" />
-                <span>Contact me</span>
-              </NavLink>
-            </motion.div>
-          </div>
-
-          {/* Mobile Hamburger Button */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 rounded-xl border border-[#527779] text-[#F7F8F7] hover:bg-[#061925] transition-colors"
-            aria-label="Toggle Navigation Menu"
-          >
-            {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
         </div>
 
-        {/* Mobile Navigation Drawer */}
-        <AnimatePresence>
-          {isOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0, marginTop: 0 }}
-              animate={{ opacity: 1, height: 'auto', marginTop: 12 }}
-              exit={{ opacity: 0, height: 0, marginTop: 0 }}
-              transition={{ duration: 0.25, ease: 'easeInOut' }}
-              className="md:hidden pt-3 border-t border-[#527779] overflow-hidden"
-            >
-              <nav className="flex flex-col gap-1.5 pb-2">
-                {navItems.map((item) => {
-                  const isActive = location.pathname === item.path;
-                  return (
-                    <NavLink
-                      key={item.path}
-                      to={item.path}
-                      className={`flex items-center justify-between px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
-                        isActive
-                          ? 'bg-[#061925] text-[#88B8B3] border border-[#527779]'
-                          : 'text-[#D2D7D8] hover:bg-[#07323D] hover:text-[#F7F8F7]'
-                      }`}
-                    >
-                      <span>{item.label}</span>
-                      <ArrowRight
-                        className={`w-4 h-4 transition-transform ${
-                          isActive ? 'text-[#88B8B3] translate-x-1' : 'text-[#527779]'
-                        }`}
-                      />
-                    </NavLink>
-                  );
-                })}
-                <div className="pt-2 mt-1 border-t border-[#527779]">
-                  <NavLink
-                    to="/contact"
-                    className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-bold text-[#061925] bg-[#88B8B3] hover:bg-[#061925] hover:text-[#F7F8F7] transition-colors"
-                  >
-                    <Phone className="w-3.5 h-3.5" />
-                    <span>Contact me</span>
-                  </NavLink>
-                </div>
-              </nav>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {/* Mobile menu button */}
+        <button
+          type="button"
+          onClick={() => setIsOpen((prev) => !prev)}
+          aria-expanded={isOpen}
+          aria-controls="mobile-nav"
+          aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          className="md:hidden inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-md text-[#1A1D21] hover:bg-[#F2EFE9] transition-colors"
+        >
+          {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
       </div>
-    </motion.header>
+
+      {/* Mobile navigation panel */}
+      {isOpen && (
+        <nav
+          id="mobile-nav"
+          aria-label="Mobile"
+          className="md:hidden border-t border-[#DFD9CE] bg-[#FAF8F4] px-5 py-4"
+        >
+          <div className="flex flex-col gap-1">
+            {[...navItems, { path: '/contact', label: 'Contact' }].map((item) => (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                end={item.path === '/'}
+                className={({ isActive }) =>
+                  `px-3 py-2.5 rounded-md text-sm font-medium transition-colors ${
+                    isActive
+                      ? 'bg-[#E8F1EF] text-[#134E4A]'
+                      : 'text-[#1A1D21] hover:bg-[#F2EFE9]'
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </div>
+          <div className="mt-3 pt-3 border-t border-[#DFD9CE] flex flex-wrap gap-x-5 gap-y-2 px-3 text-sm">
+            <a
+              href={personalInfo.resumeUrl}
+              download="Nidhi_Kumari_Resume.pdf"
+              className="font-medium text-[#134E4A] underline underline-offset-4"
+            >
+              Download Resume
+            </a>
+            <a
+              href={personalInfo.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#4B525A] hover:text-[#1A1D21]"
+            >
+              GitHub
+            </a>
+            <a
+              href={personalInfo.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#4B525A] hover:text-[#1A1D21]"
+            >
+              LinkedIn
+            </a>
+          </div>
+        </nav>
+      )}
+    </header>
   );
 };

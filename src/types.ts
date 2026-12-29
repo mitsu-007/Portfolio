@@ -8,12 +8,17 @@ export interface PersonalInfo {
   year: string;
   course: string;
   courseFull: string;
-  phone: string;
+  expectedGraduation: string;
+  phoneDisplay: string;
+  phoneHref: string;
   email: string;
-  linkedinUrl?: string;
-  linkedinDisplay?: string;
-  bio: string;
-  tagline: string;
+  githubUrl: string;
+  githubDisplay: string;
+  linkedinUrl: string;
+  linkedinDisplay: string;
+  resumeUrl: string;
+  portraitUrl: string;
+  summary: string;
 }
 
 export interface EducationItem {
@@ -21,64 +26,45 @@ export interface EducationItem {
   location: string;
   degree: string;
   field: string;
-  year: string;
-  status: string;
-  highlights: string[];
+  period: string;
+  detail?: string;
 }
 
-export interface PersonalStrength {
-  id: string;
-  title: string;
+export interface SkillGroup {
+  id: 'languages' | 'web' | 'tools' | 'core' | 'working-style';
+  label: string;
   description: string;
-  iconName: string;
-}
-
-export interface SkillItem {
-  name: string;
-  level: 'Beginner' | 'Intermediate' | 'Advanced';
-  category: 'web' | 'programming' | 'core' | 'soft';
-  icon: string;
-  description: string;
-  popular?: boolean;
+  items: string[];
 }
 
 export interface ProjectItem {
   id: string;
   title: string;
   subtitle: string;
-  role?: string;
+  category: string;
   description: string;
   fullDescription: string;
   technologies: string[];
   keyFeatures: string[];
-  image?: string;
-  imageAlt?: string;
-  imagePosition?: 'top' | 'center';
+  note?: string;
+  image: string;
+  imageAlt: string;
+  imagePosition: 'top' | 'center';
   imageLinkUrl?: string;
   imageLinkAriaLabel?: string;
-  imagePlaceholderText: string;
-  bgGradient: string;
-  githubUrl?: string;
+  githubUrl: string;
   liveUrl?: string;
-  category: string;
-}
-
-export interface NavLink {
-  path: string;
-  label: string;
 }
 
 export interface CertificateItem {
   id: string;
   title: string;
   issuer: string;
-  date?: string;
-  image?: string;
-  pdfUrl?: string;
-  isPdf?: boolean;
-  category: string; // 'AI / Technology' | 'Programming' | 'Workshop' | 'Course' | 'Other'
-  description: string;
+  date: string;
+  category: string;
   recipient: string;
-  topics?: string[];
+  image: string;
+  description: string;
+  topics: string[];
   verificationUrl?: string;
 }

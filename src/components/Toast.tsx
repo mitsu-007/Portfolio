@@ -11,16 +11,22 @@ export const Toast: React.FC<ToastProps> = ({ message, type = 'success', onClose
   if (!message) return null;
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-2xl bg-[#061925] text-[#F7F8F7] shadow-2xl border border-[#07323D] animate-in slide-in-from-bottom-5 duration-300">
+    <div
+      role="status"
+      aria-live="polite"
+      className="fixed bottom-6 left-6 z-[900] max-w-sm flex items-center gap-3 px-4 py-3 rounded-lg bg-[#1A1D21] text-[#FAF8F4] shadow-lg border border-[#343A40]"
+    >
       {type === 'success' ? (
-        <CheckCircle2 className="w-5 h-5 text-[#88B8B3] flex-shrink-0" />
+        <CheckCircle2 className="w-4 h-4 text-[#7CC4BE] shrink-0" />
       ) : (
-        <AlertCircle className="w-5 h-5 text-rose-400 flex-shrink-0" />
+        <AlertCircle className="w-4 h-4 text-rose-300 shrink-0" />
       )}
-      <span className="text-xs font-bold text-[#F7F8F7]">{message}</span>
+      <span className="text-sm">{message}</span>
       <button
+        type="button"
         onClick={onClose}
-        className="text-[#D2D7D8] hover:text-white p-1 transition-colors"
+        aria-label="Dismiss notification"
+        className="ml-1 p-1 rounded text-[#D2D7D8] hover:text-white transition-colors shrink-0"
       >
         <X className="w-4 h-4" />
       </button>
