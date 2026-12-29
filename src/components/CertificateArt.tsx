@@ -38,7 +38,6 @@ export const CertificateArt: React.FC<CertificateArtProps> = ({ certificate, cla
           watermark: 'CISCO AI',
         };
       case 'gfg-python-skillup':
-      case 'gfg-career-boost':
         return {
           primaryColor: '#2F8D46',
           accentColor: '#00E676',

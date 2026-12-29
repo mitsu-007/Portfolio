@@ -91,7 +91,7 @@ export const Certifications: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
             <div className="bg-[#061925] text-[#F7F8F7] p-5 rounded-2xl border border-[#527779] text-center space-y-1 shadow-xs">
               <span className="text-2xl sm:text-3xl font-black text-[#88B8B3] block">
-                0{totalCertificates}+
+                {totalCertificates}
               </span>
               <span className="text-xs font-bold text-[#D2D7D8] uppercase tracking-wider block">
                 Verified Certifications
@@ -100,7 +100,7 @@ export const Certifications: React.FC = () => {
 
             <div className="bg-[#061925] text-[#F7F8F7] p-5 rounded-2xl border border-[#527779] text-center space-y-1 shadow-xs">
               <span className="text-2xl sm:text-3xl font-black text-[#88B8B3] block">
-                0{learningAreasCount}+
+                {learningAreasCount}
               </span>
               <span className="text-xs font-bold text-[#D2D7D8] uppercase tracking-wider block">
                 Core Learning Areas

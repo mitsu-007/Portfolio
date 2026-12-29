@@ -348,22 +348,5 @@ export const certificatesData: CertificateItem[] = [
     ],
     verificationUrl: 'https://res.cloudinary.com/dkduejkuj/image/upload/v1788354413/2677d205-6957-44cf-9737-293bf4ea582f_dnqilp.jpg',
   },
-  {
-    id: 'gfg-career-boost',
-    title: 'Career Boost Workshop',
-    issuer: 'GeeksforGeeks Classroom Program',
-    date: '2026',
-    category: 'Workshop',
-    recipient: 'Nidhi Kumari',
-    image: 'https://res.cloudinary.com/dkduejkuj/image/upload/v1788356408/5a8d8cff-edf8-4765-b1c6-3a72ef400b2c.png',
-    description: 'Successfully completed the Career Boost Workshop conducted through the GeeksforGeeks Classroom Program.',
-    topics: [
-      'Technical Interview Preparation',
-      'Data Structures Practice',
-      'Resume & Portfolio Optimization',
-      'Industry Development Standards'
-    ],
-    verificationUrl: '#',
-  },
 ];
 
