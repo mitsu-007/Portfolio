@@ -51,6 +51,11 @@ export interface ProjectItem {
   fullDescription: string;
   technologies: string[];
   keyFeatures: string[];
+  image?: string;
+  imageAlt?: string;
+  imagePosition?: 'top' | 'center';
+  imageLinkUrl?: string;
+  imageLinkAriaLabel?: string;
   imagePlaceholderText: string;
   bgGradient: string;
   githubUrl?: string;

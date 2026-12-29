@@ -1,6 +1,6 @@
 import React from 'react';
 import { ProjectItem } from '../types';
-import { X, Github, Check, Sparkles } from 'lucide-react';
+import { X, Github, ExternalLink, Check, Sparkles } from 'lucide-react';
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -43,6 +43,36 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
         {/* Modal Body */}
         <div className="p-6 sm:p-8 space-y-6">
           
+          {project.image && (
+            <div className="relative h-64 w-full shrink-0 bg-white rounded-2xl overflow-hidden border border-[#527779]">
+              {project.imageLinkUrl ? (
+                <a
+                  href={project.imageLinkUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={project.imageLinkAriaLabel || `Open ${project.title} website in a new tab`}
+                  className="absolute inset-0 block w-full h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#88B8B3]"
+                >
+                  <img
+                    src={project.image}
+                    alt={project.imageAlt || project.title}
+                    className={`w-full h-full object-cover ${
+                      project.imagePosition === 'top' ? 'object-top' : 'object-center'
+                    }`}
+                  />
+                </a>
+              ) : (
+                <img
+                  src={project.image}
+                  alt={project.imageAlt || project.title}
+                  className={`absolute inset-0 w-full h-full object-cover ${
+                    project.imagePosition === 'top' ? 'object-top' : 'object-center'
+                  }`}
+                />
+              )}
+            </div>
+          )}
+
           {/* Full Description */}
           <div className="space-y-2">
             <h4 className="text-xs font-bold uppercase tracking-wider text-[#88B8B3]">Project Overview</h4>
@@ -78,6 +108,18 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
           {/* Action Links */}
           <div className="pt-4 border-t border-[#527779] flex flex-col sm:flex-row items-center justify-end gap-3">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-[#061925] bg-[#88B8B3] hover:bg-[#F7F8F7] transition-colors"
+              >
+                <ExternalLink className="w-4 h-4" />
+                <span>Live Website</span>
+              </a>
+            )}
+
             {project.githubUrl && (
               <a
                 href={project.githubUrl}
@@ -86,13 +128,13 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-[#F7F8F7] bg-[#061925] hover:bg-[#527779] border border-[#527779] transition-colors"
               >
                 <Github className="w-4 h-4 text-[#88B8B3]" />
-                <span>GitHub Repository</span>
+                <span>GitHub</span>
               </a>
             )}
 
             <button
               onClick={onClose}
-              className="w-full sm:w-auto px-6 py-2.5 rounded-xl text-xs font-bold text-[#061925] bg-[#88B8B3] hover:bg-[#061925] hover:text-[#F7F8F7] transition-colors"
+              className="w-full sm:w-auto px-6 py-2.5 rounded-xl text-xs font-bold text-[#F7F8F7] bg-[#07323D] hover:bg-[#527779] border border-[#527779] transition-colors cursor-pointer"
             >
               Done Viewing
             </button>

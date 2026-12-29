@@ -6,7 +6,7 @@ import { ProfilePhoto } from '../components/ProfilePhoto';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { personalInfo, projectsData, certificatesData } from '../data/portfolioData';
 import { CertificateArt } from '../components/CertificateArt';
-import { ArrowRight, Code2, GraduationCap, FolderGit2, CheckCircle2, PhoneCall, ChevronRight, Sparkles, Award } from 'lucide-react';
+import { ArrowRight, Code2, GraduationCap, FolderGit2, CheckCircle2, PhoneCall, ChevronRight, Sparkles, ExternalLink, Github, ShoppingCart, Microscope, Glasses } from 'lucide-react';
 
 export const Home: React.FC = () => {
   return (
@@ -276,7 +276,7 @@ export const Home: React.FC = () => {
             <div className="flex items-center justify-between mb-6">
               <div>
                 <h3 className="text-2xl font-bold text-[#061925] tracking-tight">Featured Projects</h3>
-                <p className="text-xs text-[#061925]/90 font-medium mt-0.5">Practical web applications and hackathon contributions</p>
+                <p className="text-xs text-[#061925]/90 font-medium mt-0.5">Selected web, AI research, and assistive technology projects</p>
               </div>
               <NavLink 
                 to="/projects"
@@ -288,7 +288,7 @@ export const Home: React.FC = () => {
             </div>
           </ScrollReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {projectsData.map((project, index) => (
               <ScrollReveal key={project.id} delay={index * 0.15}>
                 <motion.div
@@ -297,32 +297,93 @@ export const Home: React.FC = () => {
                   className="bg-[#07323D] text-[#F7F8F7] rounded-2xl border border-[#527779] hover:border-[#88B8B3] p-6 flex flex-col justify-between transition-colors duration-300 hover:bg-[#061925] shadow-sm h-full group"
                 >
                   <div className="space-y-3">
-                    <div className="flex items-center justify-between">
+                    {project.image && (
+                      <div className="relative h-40 w-full shrink-0 bg-white rounded-xl overflow-hidden border border-[#527779]/70 group-hover:border-[#88B8B3]/80 transition-colors">
+                        {project.imageLinkUrl ? (
+                          <a
+                            href={project.imageLinkUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={project.imageLinkAriaLabel || `Open ${project.title} website in a new tab`}
+                            className="absolute inset-0 block w-full h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#88B8B3]"
+                          >
+                            <img
+                              src={project.image}
+                              alt={project.imageAlt || project.title}
+                              className={`w-full h-full object-cover ${
+                                project.imagePosition === 'top' ? 'object-top' : 'object-center'
+                              } transition-transform duration-500 group-hover:scale-105`}
+                            />
+                          </a>
+                        ) : (
+                          <img
+                            src={project.image}
+                            alt={project.imageAlt || project.title}
+                            className={`absolute inset-0 w-full h-full object-cover ${
+                              project.imagePosition === 'top' ? 'object-top' : 'object-center'
+                            } transition-transform duration-500 group-hover:scale-105`}
+                          />
+                        )}
+                      </div>
+                    )}
+
+                    <div className="flex items-center justify-between gap-2">
                       <span className="text-[10px] font-bold uppercase tracking-wider text-[#F7F8F7] bg-[#527779] px-2.5 py-1 rounded-md">
                         {project.category}
                       </span>
-                      {project.role && (
-                        <span className="text-xs font-semibold text-[#88B8B3]">
-                          {project.role}
-                        </span>
+                      <span className="text-[#88B8B3]">
+                        {project.id === 'smartcart' && <ShoppingCart className="w-4 h-4" />}
+                        {project.id === 'sama-derma' && <Microscope className="w-4 h-4" />}
+                        {project.id === 'smart-ai-glasses' && <Glasses className="w-4 h-4" />}
+                      </span>
+                    </div>
+
+                    <div>
+                      <h4 className="text-lg font-bold text-[#F7F8F7] group-hover:text-[#88B8B3] transition-colors">{project.title}</h4>
+                      {project.subtitle && (
+                        <p className="text-[11px] font-semibold text-[#88B8B3] mt-0.5">{project.subtitle}</p>
                       )}
                     </div>
 
-                    <h4 className="text-lg font-bold text-[#F7F8F7] group-hover:text-[#88B8B3] transition-colors">{project.title}</h4>
-                    <p className="text-xs text-[#D2D7D8] line-clamp-3 leading-relaxed">
+                    <p className="text-xs text-[#D2D7D8] leading-relaxed">
                       {project.description}
                     </p>
 
                     <div className="flex flex-wrap gap-1.5 pt-2">
-                      {project.technologies.slice(0, 4).map((tech) => (
-                        <span key={tech} className="text-[11px] font-semibold bg-[#527779] text-[#F7F8F7] px-2.5 py-0.5 rounded-md">
+                      {project.technologies.map((tech) => (
+                        <span key={tech} className="text-[10px] font-semibold bg-[#527779] text-[#F7F8F7] px-2 py-0.5 rounded-md">
                           {tech}
                         </span>
                       ))}
                     </div>
                   </div>
 
-                  <div className="pt-5 mt-4 border-t border-[#527779] flex items-center justify-between">
+                  <div className="pt-4 mt-4 border-t border-[#527779] space-y-2.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold text-[#061925] bg-[#88B8B3] hover:bg-[#F7F8F7] transition-colors"
+                        >
+                          <ExternalLink className="w-3 h-3" />
+                          <span>Live Website</span>
+                        </a>
+                      )}
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold text-[#F7F8F7] bg-[#061925] hover:bg-[#527779] border border-[#527779] transition-colors"
+                        >
+                          <Github className="w-3 h-3 text-[#88B8B3]" />
+                          <span>GitHub</span>
+                        </a>
+                      )}
+                    </div>
+
                     <NavLink
                       to="/projects"
                       className="text-xs font-bold text-[#88B8B3] hover:text-white flex items-center gap-1.5 group/link"
